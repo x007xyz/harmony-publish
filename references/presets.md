@@ -11,7 +11,7 @@
 | 内容分级 | 根据应用真实内容填写官方问卷 | 不得把“全部否”作为固定答案；官方 API 只提交问卷生成的 feedback。 |
 | 上架时间 | **审核通过立即上架** | 不要碰日期选择器。若出现「上架时间不能小于当前时间」残留错误：刷新页面重新校验，别追日期。 |
 | 联系方式 | 手机 `13800000000`，邮箱 `review@example.com`，姓名 `开发者` | 用户申明其他值时覆盖。 |
-| 隐私政策 | **隐私托管** + 按真实数据处理行为填写（`protocol-draft-ui --stage publish-no-data --email <邮箱>` 仅适用于确实不处理个人数据的应用） | metadata.privacyPolicyUrl = `AGC_PRIVACY_HOSTING`。 |
+| 隐私政策 | **隐私托管** + 按真实数据处理行为填写（`create-agreement.mjs` 生成的 no-data 模板仅适用于确实不处理个人数据的应用） | metadata.privacyPolicyUrl = `AGC_PRIVACY_HOSTING`。 |
 | 应用内资费 | 免费（无任何收费项勾选） | metadata.pricing = `free`。 |
 
 ## 分类 / 标签映射（按应用功能推断）

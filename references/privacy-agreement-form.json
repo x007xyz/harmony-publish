@@ -1,0 +1,235 @@
+{
+  "collectedAt": "2026-09-02",
+  "source": "AGC 协议服务 > 新建协议 > 隐私政策（EyeRestDaily 应用实测；展开全部可选章节后采集，未生成、未提交）",
+  "note": "托管隐私协议是结构化表单，不是自由正文。生成 release/privacy-agreement.json 时必须按真实应用行为选择章节并填写字段；默认只填基础字段，可选章节仅在真实涉及时添加。",
+  "creation": {
+    "dialog": "新建协议",
+    "fields": [
+      { "name": "协议类型", "options": ["隐私政策", "用户协议"], "required": true, "note": "默认是用户协议，必须切换为隐私政策" },
+      { "name": "协议名称", "maxLength": 100, "required": true, "note": "必须与应用名一致，惯例为「<应用名>隐私政策」" },
+      { "name": "默认语言", "options": ["简体中文"], "required": true }
+    ],
+    "actions": ["下一步", "取消"]
+  },
+  "editor": {
+    "baseFields": [
+      { "name": "产品简介", "maxLength": 500, "required": true },
+      { "name": "服务器所在国家", "maxLength": 100, "required": true, "example": "中国境内" },
+      { "name": "自定义内容", "maxLength": 500, "required": false },
+      { "name": "生效日期", "type": "date", "required": true }
+    ],
+    "sections": [
+      {
+        "id": "version-change",
+        "title": "版本变更说明",
+        "optional": true,
+        "fields": [
+          { "name": "变更章节", "maxLength": 500 },
+          { "name": "变更内容描述", "maxLength": 500 }
+        ]
+      },
+      {
+        "id": "summary",
+        "title": "隐私声明摘要",
+        "optional": true,
+        "fields": [{ "name": "摘要描述", "maxLength": 300 }]
+      },
+      {
+        "id": "service-mode",
+        "title": "服务模式",
+        "optional": false,
+        "fields": [
+          { "name": "应用内服务模式设置页面路径", "maxLength": 500 },
+          { "name": "基本功能服务下应用仅提供的服务模式", "options": ["不收集个人信息", "仅收集必要的个人信息"] },
+          { "name": "产品功能", "maxLength": 500, "repeatable": true, "maxItems": 2 }
+        ]
+      },
+      {
+        "id": "data-processing",
+        "title": "个人信息处理",
+        "optional": false,
+        "fields": [
+          { "name": "处理合法性基础", "options": ["不收集个人信息", "仅收集必要的个人信息", "订立合同", "履行我们的合同义务"] },
+          { "name": "产品功能", "maxLength": 500 }
+        ],
+        "dataDialog": "从官方数据项字典选择个人信息种类，或填写其他数据（500 字）"
+      },
+      {
+        "id": "permissions",
+        "title": "设备权限调用",
+        "optional": true,
+        "note": "从 AGC 权限字典选择；必须覆盖 module.json5 声明的权限，并写真实使用场景",
+        "groups": [
+          {
+            "title": "位置",
+            "items": [
+              { "permission": "ohos.permission.APPROXIMATELY_LOCATION", "description": "获取设备模糊位置信息" },
+              { "permission": "ohos.permission.LOCATION", "description": "获取设备位置信息" },
+              { "permission": "ohos.permission.LOCATION_IN_BACKGROUND", "description": "在后台运行时获取设备位置信息" }
+            ]
+          },
+          {
+            "title": "图片和视频",
+            "items": [
+              { "permission": "ohos.permission.READ_IMAGEVIDEO", "description": "读取用户公共目录的图片或视频文件" },
+              { "permission": "ohos.permission.SHORT_TERM_WRITE_IMAGEVIDEO", "description": "允许应用保存图片、视频到用户公共目录" },
+              { "permission": "ohos.permission.WRITE_IMAGEVIDEO", "description": "修改用户公共目录的图片或视频文件" },
+              { "permission": "ohos.permission.MEDIA_LOCATION", "description": "访问用户媒体文件中的地理位置信息" }
+            ]
+          },
+          {
+            "title": "音乐和音频",
+            "items": [
+              { "permission": "ohos.permission.WRITE_AUDIO", "description": "修改用户公共目录的音频文件" },
+              { "permission": "ohos.permission.READ_AUDIO", "description": "读取用户公共目录的音频文件" }
+            ]
+          },
+          {
+            "title": "文件夹（仅2in1设备可申请）",
+            "items": [
+              { "permission": "ohos.permission.READ_WRITE_DOCUMENTS_DIRECTORY", "description": "允许应用访问公共目录下的Documents目录" },
+              { "permission": "ohos.permission.READ_WRITE_DOWNLOAD_DIRECTORY", "description": "允许应用访问公共目录下DownLoad目录及子目录" },
+              { "permission": "ohos.permission.READ_WRITE_DESKTOP_DIRECTORY", "description": "允许应用访问公共目录下的Desktop目录" }
+            ]
+          },
+          {
+            "title": "设备发现和连接",
+            "items": [
+              { "permission": "ohos.permission.DISTRIBUTED_DATASYNC", "description": "不同设备间的数据交换" },
+              { "permission": "ohos.permission.ACCESS_NEARLINK", "description": "允许接入并使用星闪功能" },
+              { "permission": "ohos.permission.ACCESS_BLUETOOTH", "description": "接入蓝牙并使用蓝牙能力" }
+            ]
+          },
+          { "title": "截屏", "items": [{ "permission": "ohos.permission.CUSTOM_SCREEN_CAPTURE", "description": "允许应用获取屏幕图像" }] },
+          { "title": "相机", "items": [{ "permission": "ohos.permission.CAMERA", "description": "使用相机" }] },
+          { "title": "麦克风", "items": [{ "permission": "ohos.permission.MICROPHONE", "description": "使用麦克风" }] },
+          {
+            "title": "通讯录",
+            "items": [
+              { "permission": "ohos.permission.READ_CONTACTS", "description": "读取联系人数据" },
+              { "permission": "ohos.permission.WRITE_CONTACTS", "description": "添加、移除或更改联系人数据" }
+            ]
+          },
+          { "title": "剪切板", "items": [{ "permission": "ohos.permission.READ_PASTEBOARD", "description": "允许应用读取剪贴板" }] },
+          {
+            "title": "日历",
+            "items": [
+              { "permission": "ohos.permission.READ_WHOLE_CALENDAR", "description": "读取所有的日历信息" },
+              { "permission": "ohos.permission.READ_CALENDAR", "description": "读取日历信息" },
+              { "permission": "ohos.permission.WRITE_CALENDAR", "description": "添加、移除或更改日历活动" }
+            ]
+          },
+          { "title": "运动数据", "items": [{ "permission": "ohos.permission.ACTIVITY_MOTION", "description": "读取用户当前的运动状态" }] },
+          { "title": "身体传感器", "items": [{ "permission": "ohos.permission.READ_HEALTH_DATA", "description": "读取用户的健康数据" }] },
+          { "title": "跨应用关联", "items": [{ "permission": "ohos.permission.APP_TRACKING_CONSENT", "description": "读取开放匿名设备标识符" }] },
+          {
+            "title": "其他权限",
+            "items": [
+              { "permission": "ohos.permission.SEND_MESSAGES", "description": "发送短信" },
+              { "permission": "ohos.permission.RECEIVE_SMS", "description": "接收和处理短信" },
+              { "permission": "ohos.permission.ANSWER_CALL", "description": "接听来电" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "children",
+        "title": "对未成年人的保护",
+        "optional": true,
+        "fields": [
+          { "name": "声明名称", "maxLength": 512, "default": "儿童隐私保护声明" },
+          { "name": "声明链接", "maxLength": 512 },
+          { "name": "儿童隐私补充说明", "maxLength": 5000 }
+        ]
+      },
+      {
+        "id": "third-party-sharing",
+        "title": "与第三方共享",
+        "optional": true,
+        "repeatable": true,
+        "fields": [
+          { "name": "第三方公司名称", "maxLength": 100 },
+          { "name": "产品/类型", "maxLength": 100 },
+          { "name": "共享信息名称", "type": "data-items" },
+          { "name": "使用目的", "maxLength": 500 },
+          { "name": "使用场景", "maxLength": 200 },
+          { "name": "共享方式", "maxLength": 100 },
+          { "name": "第三方个人信息处理规则", "maxLength": 1024 }
+        ]
+      },
+      {
+        "id": "third-party-sdk",
+        "title": "第三方SDK",
+        "optional": true,
+        "repeatable": true,
+        "fields": [
+          { "name": "第三方公司名称", "maxLength": 100 },
+          { "name": "产品/类型", "maxLength": 100 },
+          { "name": "收集信息类型", "type": "data-items" },
+          { "name": "使用目的", "maxLength": 500 },
+          { "name": "使用场景", "maxLength": 100 },
+          { "name": "收集方式", "maxLength": 100 },
+          { "name": "第三方个人信息处理原则", "maxLength": 512 }
+        ]
+      },
+      {
+        "id": "storage",
+        "title": "信息存储地点及期限",
+        "optional": false,
+        "fields": [
+          {
+            "name": "存储期限",
+            "type": "radio",
+            "options": [
+              { "id": "fixed", "label": "固定存储期限", "note": "需填写具体期限，512 字" },
+              { "id": "minimum", "label": "最短必要时间", "note": "官方固定文案：为实现处理目的所必要的最短时间" }
+            ]
+          },
+          { "name": "服务器所在国家", "maxLength": 100, "example": "中国境内" }
+        ],
+        "crossBorder": { "title": "跨境处理声明", "optional": true, "enabledOnlyWhen": "服务器在中国境外或存在跨境传输" }
+      },
+      {
+        "id": "custom-chapter",
+        "title": "开发者自定义章节",
+        "optional": true,
+        "repeatable": true,
+        "fields": [
+          { "name": "自定义章节标题", "maxLength": 100 },
+          { "name": "其他涉及用户利益的需提示事项及免责事由", "maxLength": 3000 }
+        ]
+      },
+      {
+        "id": "contact",
+        "title": "如何联系我们",
+        "optional": false,
+        "repeatable": true,
+        "fields": [
+          { "name": "联系方式类型", "options": ["电话", "邮箱", "公司地址"] },
+          { "name": "联系方式值", "maxLength": 500 }
+        ]
+      }
+    ],
+    "validation": {
+      "generate": "生成协议会校验必填章节；失败时页面顶部列出错误章节链接",
+      "knownErrorChapters": [
+        "产品简介",
+        "版本变更",
+        "个人信息",
+        "对未成年人的保护",
+        "与第三方共享",
+        "第三方SDK",
+        "开发者对信息的存储",
+        "如何联系我们"
+      ]
+    }
+  },
+  "generationRules": [
+    "阶段 B 生成答案时，先读代码和用户说明，判断每个可选章节是否真实涉及；未涉及就不要展开，展开空白章节会触发生成校验失败",
+    "服务模式选「不收集个人信息」仅适用于确实不收集个人信息的应用；收集任何个人信息都必须选「仅收集必要的个人信息」并选择真实数据项",
+    "权限声明必须覆盖 module.json5 的 requestPermissions（不含 INTERNET），并为每个权限写真实使用场景；字典中不存在的权限需在自定义章节说明",
+    "本地数据也属于个人信息处理行为：SharedPreferences/SQLite/文件持久化必须写清数据种类、用途、存储位置（用户设备本地）和期限",
+    "使用第三方 SDK 时必须列公司、SDK 名称、收集数据、用途、场景、收集方式；不知道就查依赖文档或问用户，不得留空猜测",
+    "联系方式必须使用用户确认的真实信息，不得沿用占位符"
+  ]
+}

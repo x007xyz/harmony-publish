@@ -1,0 +1,7 @@
+{
+  "name": "harmony-publish-tools",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Standalone HarmonyOS AppGallery Connect publishing tools (official API + local build helpers)"
+}

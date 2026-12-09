@@ -1,0 +1,342 @@
+{
+  "collectedAt": "2026-09-02",
+  "source": "AGC 版本信息 > 内容分级 > 设置 > 填写问卷（EyeRestDaily 1.0.0 版本页实测，全部基础题选「是」后采集）",
+  "note": "41 道题构成完整问卷树；题号 1-41 中不存在的题号未出现。基础题选「否」时子题隐藏，选「是」后按 parentId 展开。答案必须基于应用真实内容生成，不得默认全部选「否」。",
+  "expectedAgeOptions": [
+    {
+      "id": "3+",
+      "label": "年满 3 周岁",
+      "description": "App 内容适合所有年龄段的用户。此等级 App 不应包含任何暴力、恐怖、性暗示、不良语言、低俗幽默或其他任何受年龄限制的内容。"
+    },
+    {
+      "id": "7+/8+",
+      "label": "中国区年满 8 周岁，其他区域年满 7 周岁",
+      "description": "此等级 App 也许包含极少/极轻微的卡通或幻想暴力内容、极少/极轻微的令人惊慌元素等不适合未满此年龄段儿童的内容。"
+    },
+    {
+      "id": "12+",
+      "label": "年满 12 周岁",
+      "description": "此等级 App 也许包含偶尔/轻微的逼真暴力内容、轻微血腥场景、偶尔/轻微的令人惊慌或恐怖元素等不适合未满 12 周岁儿童的内容。"
+    },
+    {
+      "id": "16+",
+      "label": "年满 16 周岁",
+      "description": "此等级 App 也许包含经常/较强烈暴力内容、经常/较强烈血腥场景、经常/较强烈令人惊慌或恐惧的元素等不适合未满 16 周岁儿童的内容。"
+    },
+    {
+      "id": "18+",
+      "label": "年满 18 周岁",
+      "description": "此等级 App 也许包含频繁/强烈的暴力内容、频繁/强烈的令人恐惧元素、频繁/强烈的色情内容、赌博、性脏话或对受限制物品的美化等不适合未满 18 周岁儿童的内容。"
+    }
+  ],
+  "groups": [
+    { "id": "violence", "title": "暴力内容", "rootIds": [1] },
+    { "id": "fear", "title": "令人恐惧的内容", "rootIds": [6] },
+    { "id": "sexual", "title": "性相关的内容", "rootIds": [9] },
+    { "id": "language", "title": "不良语言", "rootIds": [13] },
+    { "id": "controlled", "title": "受管制物品与活动", "rootIds": [17] },
+    { "id": "gambling", "title": "模拟赌博、真实赌博或法定货币支付", "rootIds": [25] },
+    { "id": "legal", "title": "法律与道德", "rootIds": [30] },
+    { "id": "ugc", "title": "用户间交互", "rootIds": [31] },
+    { "id": "privacy", "title": "用户信息收集", "rootIds": [37, 38] },
+    { "id": "other", "title": "其他", "rootIds": [39, 40] },
+    { "id": "finance", "title": "金融类", "rootIds": [41] }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "groupId": "violence",
+      "parentId": null,
+      "question": "应用是否包含与暴力相关的内容（呈现方式包括通过文字或声音提及、通过直观的图像或视频描绘）？",
+      "options": ["是", "否"],
+      "children": [2, 3, 4, 5]
+    },
+    {
+      "id": 2,
+      "groupId": "violence",
+      "parentId": 1,
+      "question": "暴力相关的内容是应用的主要内容吗（呈现方式包括通过文字或声音提及、通过直观的图像或视频描绘）？",
+      "options": ["是", "否"]
+    },
+    {
+      "id": 3,
+      "groupId": "violence",
+      "parentId": 1,
+      "question": "暴力相关的内容是通过直观的图像或视频方式描绘的吗？",
+      "options": ["是", "否"]
+    },
+    {
+      "id": 4,
+      "groupId": "violence",
+      "parentId": 1,
+      "question": "暴力画面出现的频率和程度如何？",
+      "options": ["不包含", "极少/极轻微", "偶尔/轻微", "经常/较强烈"]
+    },
+    {
+      "id": 5,
+      "groupId": "violence",
+      "parentId": 1,
+      "question": "暴力内容的血腥程度如何？",
+      "options": ["不包含", "轻微", "较强烈", "强烈"]
+    },
+    {
+      "id": 6,
+      "groupId": "fear",
+      "parentId": null,
+      "question": "应用是否包含可能令人感到不安、惊慌或恐怖的内容？",
+      "options": ["是", "否"],
+      "children": [7, 8]
+    },
+    {
+      "id": 7,
+      "groupId": "fear",
+      "parentId": 6,
+      "question": "令人惊慌的元素在应用中出现的频率和程度如何？",
+      "options": ["不包含", "极少/极轻微", "偶尔/轻微", "经常/较强烈"]
+    },
+    {
+      "id": 8,
+      "groupId": "fear",
+      "parentId": 6,
+      "question": "令人恐怖的元素在应用中出现的频率和程度如何？",
+      "options": ["不包含", "偶尔/轻微", "经常/较强烈", "频繁/强烈"]
+    },
+    {
+      "id": 9,
+      "groupId": "sexual",
+      "parentId": null,
+      "question": "应用是否包含亲密关系、暴露衣着、性暗示、性或裸体内容（呈现方式包括使人联想到、通过文字或声音提及、通过直观的图像或视频描绘）？",
+      "options": ["是", "否"],
+      "children": [10, 11, 12]
+    },
+    {
+      "id": 10,
+      "groupId": "sexual",
+      "parentId": 9,
+      "question": "亲密关系、暴露衣着、性暗示、性或裸体内容是应用的主要内容吗（呈现方式包括使人联想到、通过文字或声音提及、通过直观的图像或视频描绘）？",
+      "options": ["是", "否"]
+    },
+    {
+      "id": 11,
+      "groupId": "sexual",
+      "parentId": 9,
+      "question": "此类亲密关系、暴露衣着、性暗示、性或裸体内容是通过直观的图像或视频方式描绘的吗？",
+      "options": ["是", "否"]
+    },
+    {
+      "id": 12,
+      "groupId": "sexual",
+      "parentId": 9,
+      "question": "此类亲密关系、暴露衣着、性暗示、性或裸体画面出现的频率和程度如何（呈现方式包括使人联想到、通过文字或声音提及、通过直观的图像或视频描绘）？",
+      "options": ["不包含", "经常/较强烈", "频繁/强烈"]
+    },
+    {
+      "id": 13,
+      "groupId": "language",
+      "parentId": null,
+      "question": "应用是否包含任何可能令人反感的言论？",
+      "options": ["是", "否"],
+      "children": [14, 15, 16]
+    },
+    {
+      "id": 14,
+      "groupId": "language",
+      "parentId": 13,
+      "question": "令人反感的言论是该应用的主要内容吗？",
+      "options": ["是", "否"]
+    },
+    {
+      "id": 15,
+      "groupId": "language",
+      "parentId": 13,
+      "question": "应用是否包含任何与性有关的脏话、辱骂或亵渎？",
+      "options": ["是", "否"]
+    },
+    {
+      "id": 16,
+      "groupId": "language",
+      "parentId": 13,
+      "question": "应用是否包含针对性别、种族、宗教、民族、地域、性取向或其他特定群体与刻板印象的歧视、诽谤、鼓动仇恨或恶意攻击内容？",
+      "options": ["是", "否"]
+    },
+    {
+      "id": 17,
+      "groupId": "controlled",
+      "parentId": null,
+      "question": "应用是否包含受年龄限制的项目或活动内容（例如药品、医疗活动、酒精饮品、烟草、电子烟、枪械）？",
+      "options": ["是", "否"],
+      "children": [18, 19, 20, 22, 23, 24]
+    },
+    {
+      "id": 18,
+      "groupId": "controlled",
+      "parentId": 17,
+      "question": "违规药品的相关内容是否是应用的主要内容？",
+      "options": ["是", "否"]
+    },
+    {
+      "id": 19,
+      "groupId": "controlled",
+      "parentId": 17,
+      "question": "违规药品的相关内容是以直观可见的方式描绘的吗？",
+      "options": ["是", "否"]
+    },
+    {
+      "id": 20,
+      "groupId": "controlled",
+      "parentId": 17,
+      "question": "应用是否包含大量酒精饮品图片？",
+      "options": ["是", "否"],
+      "children": [21]
+    },
+    {
+      "id": 21,
+      "groupId": "controlled",
+      "parentId": 20,
+      "question": "应用的主要目的是否是推销酒精饮品？",
+      "options": ["是", "否"]
+    },
+    {
+      "id": 22,
+      "groupId": "controlled",
+      "parentId": 17,
+      "question": "应用是否包含电子烟内容？",
+      "options": ["是", "否"]
+    },
+    {
+      "id": 23,
+      "groupId": "controlled",
+      "parentId": 17,
+      "question": "应用是否频繁地向用户展示或推销现实中的医疗药品、产品或手术内容？",
+      "options": ["是", "否"]
+    },
+    {
+      "id": 24,
+      "groupId": "controlled",
+      "parentId": 17,
+      "question": "应用的主要目的是否是推广任何其他受年龄限制的活动或项目？",
+      "options": ["是", "否"]
+    },
+    {
+      "id": 25,
+      "groupId": "gambling",
+      "parentId": null,
+      "question": "应用是否包含利用有价之物来竞争输赢的玩法或机制（包括抽奖、概率红包、转盘等类似形式）？",
+      "options": ["是", "否"],
+      "children": [26, 27, 28, 29]
+    },
+    {
+      "id": 26,
+      "groupId": "gambling",
+      "parentId": 25,
+      "question": "应用是否包含通常在棋牌室、娱乐城、赌场、赛马场等传统赌博场所中进行的游戏？",
+      "options": ["是", "否"]
+    },
+    {
+      "id": 27,
+      "groupId": "gambling",
+      "parentId": 25,
+      "question": "应用是否鼓励或教导进行通常被视为传统赌博手段的投机游戏？",
+      "options": ["是", "否"]
+    },
+    {
+      "id": 28,
+      "groupId": "gambling",
+      "parentId": 25,
+      "question": "应用是否允许或需要用户使用法定货币或以货币换取的有价之物下注或支付入场费，来竞争输赢，并有机会赢得法定货币返还或币值高昂的奖品？",
+      "options": ["是", "否"]
+    },
+    {
+      "id": 29,
+      "groupId": "gambling",
+      "parentId": 25,
+      "question": "应用是否提供使用法定货币支付来进行抽奖、夺宝（如抽奖、概率红包、转盘等形式）并提现的功能？",
+      "options": ["是", "否"]
+    },
+    {
+      "id": 30,
+      "groupId": "legal",
+      "parentId": null,
+      "question": "应用是否允许正面宣扬实施恐怖主义活动？（新闻和科普性质除外）",
+      "options": ["是", "否"]
+    },
+    {
+      "id": 31,
+      "groupId": "ugc",
+      "parentId": null,
+      "question": "应用是否允许用户生产内容或进行用户间社交（如评论、私信、弹幕等）？",
+      "options": ["是", "否"],
+      "children": [32, 33, 34, 35, 36]
+    },
+    {
+      "id": 32,
+      "groupId": "ugc",
+      "parentId": 31,
+      "question": "应用的主要目的是否是搭建社区或平台，供用户向其他陌生用户公开地发布或分享内容，内容形式包括语音、文字、图片、音频或视频等？（如社会化媒体平台、博客平台、在线图片与视频分享平台、在线约会与社交平台、论坛社区平台等）",
+      "options": ["是", "否"]
+    },
+    {
+      "id": 33,
+      "groupId": "ugc",
+      "parentId": 31,
+      "question": "应用是否包含恋爱交友内容？",
+      "options": ["是", "否"]
+    },
+    {
+      "id": 34,
+      "groupId": "ugc",
+      "parentId": 31,
+      "question": "应用是否允许用户向陌生用户公开地发布或分享裸体内容？",
+      "options": ["是", "否"]
+    },
+    {
+      "id": 35,
+      "groupId": "ugc",
+      "parentId": 31,
+      "question": "应用是否允许用户向陌生用户公开地发布或分享真实的暴力图片（在新闻背景下除外）？",
+      "options": ["是", "否"]
+    },
+    {
+      "id": 36,
+      "groupId": "ugc",
+      "parentId": 31,
+      "question": "应用是否将用户的当前实际位置与其他用户共享？",
+      "options": ["是", "否"]
+    },
+    {
+      "id": 37,
+      "groupId": "privacy",
+      "parentId": null,
+      "question": "应用是否需要用户创建账号或包含其他收集个人信息的行为？",
+      "options": ["是", "否"]
+    },
+    {
+      "id": 38,
+      "groupId": "privacy",
+      "parentId": null,
+      "question": "应用是否收集用户的地理信息或基于用户地理信息提供服务？",
+      "options": ["是", "否"]
+    },
+    {
+      "id": 39,
+      "groupId": "other",
+      "parentId": null,
+      "question": "应用是否允许用户在应用内支付？",
+      "options": ["是", "否"]
+    },
+    {
+      "id": 40,
+      "groupId": "other",
+      "parentId": null,
+      "question": "应用内是否包含无限制的网络访问功能？如内置可访问任意网页的浏览器、网页访问功能或搜索引擎等。",
+      "options": ["是", "否"]
+    },
+    {
+      "id": 41,
+      "groupId": "finance",
+      "parentId": null,
+      "question": "应用是否仅包含金融理财相关的内容？",
+      "options": ["是", "否"]
+    }
+  ]
+}
